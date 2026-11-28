@@ -19,6 +19,11 @@ function outDir(): string {
 }
 
 const line = LINE.trim();
+// The gate takes one line: a newline inside would make it two.
+if (line.includes('\n') || line.includes('\r')) {
+  process.stderr.write('excuse: the line must be a single line, no line breaks\n');
+  process.exit(1);
+}
 if (line.length === 0 || line.length > MAX_CHARS) {
   process.stderr.write(`excuse: the line is ${line.length} characters, the gate takes 1 to ${MAX_CHARS}\n`);
   process.exit(1);
